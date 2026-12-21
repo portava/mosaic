@@ -1,0 +1,87 @@
+body:has(.harada-home) main{padding:22px 3.6vw 36px;max-width:1480px}
+aside .goals button,.harada-home h1,.zoom-head h2{overflow-wrap:anywhere}
+.harada-home .cloud{margin-bottom:14px}
+.harada-home .cloud,.map-tools,.goal-heading,.grid-note{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.harada-home .cloud .account-tools{display:flex;align-items:center;gap:10px}
+.sample-flag{color:#75502c;background:#faecd5;border-radius:9px;display:flex;gap:5px;padding-left:12px;align-items:center}
+.sample-flag button{font-weight:700;color:#694722}
+.goal-heading .cap{color:#547564;letter-spacing:2px}
+.goal-heading h1{margin:5px 0 0;font:normal clamp(32px,3.1vw,46px)/1.07 Georgia;letter-spacing:-1.4px}
+.goal-heading p{font-size:15px;margin-top:6px;color:#586c61}
+.grid-today{background:#fff;border:1px solid #dde2d9;border-radius:14px;padding:10px 14px;flex-shrink:0}
+.grid-today span{text-align:left;font-size:13px}
+.grid-today b{display:block;font-size:16px}
+.mini-ring{background:conic-gradient(#317154 var(--percentage),#e6eee3 0);padding:5px;border-radius:50%}
+.mini-ring:before{display:block;content:'';width:29px;height:29px;border-radius:50%;background:white}
+.map-tools{margin:20px 0 14px}
+.map-tabs{border-radius:12px;padding:4px;background:#eaece4;display:flex}
+.map-tabs button,.map-tools .how{font-size:14px;padding:8px 14px;color:#506359}
+.map-tabs .current{color:#164832;background:white;box-shadow:0 1px 5px #22342317;font-weight:650;border-radius:9px}
+.map-tools .how{border:1px solid #d3dbd1}
+.harada-board,.harada-block{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.harada-board{gap:clamp(6px,.72vw,12px)}
+.harada-block{--wash:#e5e8df;--accent:#869689;position:relative;padding:4px;border:1px solid color-mix(in srgb,var(--accent) 27%,white);border-radius:15px;gap:3px;background:color-mix(in srgb,var(--wash) 82%,white);grid-template-rows:repeat(3,minmax(0,1fr))}
+.harada-block.core{background:#e0e9dd;border-color:#a9c4af}
+.harada-block .tile{border-radius:6px;position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;line-height:1.1;min-height:0;height:clamp(61px,7vh,86px);padding:4px 3px;font-size:clamp(12px,1.04vw,15px);overflow:hidden}
+.tile span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere}
+.harada-block .area-tile,.harada-block .new-area{color:#263c33;background:color-mix(in srgb,var(--accent) 16%,var(--wash));font-weight:680}
+.area-tile svg{color:color-mix(in srgb,var(--accent) 76%,#13291e);width:18px;height:18px}
+.harada-block .target{background:#20523f;color:white;font-weight:700}
+.harada-block .filled{background:white;font-weight:550}
+.harada-block .empty,.harada-block .blank{background:#ffffff87;color:color-mix(in srgb,var(--accent) 66%,#334f4a);font-size:20px;font-weight:350}
+.harada-block .filled i{font-size:13px;color:#466f59;line-height:1;font-style:normal}
+.harada-block .checked{background:#eff9ec;color:#285c3e}
+.checked i{font-weight:750}
+.harada-block .tile:hover{box-shadow:inset 0 0 0 2px var(--accent);filter:brightness(.97)}
+.harada-block .new-area{background:#f5f6ef;color:#526555}
+.zoom-hit{display:none}
+.grid-note{margin-top:12px;color:#657369;font-size:13px;flex-wrap:wrap}
+.grid-reminder{margin-top:14px;background:#eaf2e6}
+.detail-grid{max-width:630px;margin:0 auto}
+.detail-grid .tile{height:clamp(100px,14vh,145px);font-size:16px}
+.detail-grid .tile span{-webkit-line-clamp:4}
+.zoom-head{margin:22px auto;max-width:630px}
+.zoom-head button{flex-shrink:0}
+@media(max-width:890px){.harada-home .cloud{margin-bottom:10px}.harada-home select{margin:0 0 16px}.harada-home .cloud>.account-tools>span:not(.sample-flag){display:none}}
+@media(max-width:739px){
+body:has(.harada-home) main{padding:12px 4vw 42px}
+.grid-today{padding:8px;gap:6px}.grid-today svg{display:none}.grid-today b{font-size:14px}.mini-ring{padding:4px}.mini-ring:before{width:20px;height:20px}
+.goal-heading h1{font-size:29px;letter-spacing:-.8px}.goal-heading p{font-size:13px}
+.map-tools{flex-wrap:wrap;margin:14px 0 10px;gap:10px}.map-tools .row{display:contents}.map-tools small{order:3;flex-basis:100%}
+.map-tabs button,.map-tools .how{padding:8px 9px;font-size:13px}
+.harada-board{gap:5px}.harada-board .harada-block{border-radius:11px;aspect-ratio:1;padding:3px;gap:2px;min-width:0}
+.harada-board .tile{height:auto;min-width:0;padding:1px;border-radius:4px;font-size:16px;pointer-events:none}
+.harada-board .tile span{display:none}.harada-board .tile i{font-size:14px}
+.harada-board .filled:not(:has(i))::after{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.harada-board .zoom-hit{display:flex;position:absolute;inset:0;padding:0 2px;border-radius:10px}
+.harada-board .zoom-hit span{background:#fffef8f5;font-weight:650;font-size:clamp(11px,3vw,16px);padding:6px 5px;border-radius:7px;max-width:100%;overflow-wrap:anywhere;box-shadow:0 1px 3px #0001}
+.harada-board .core .zoom-hit span{background:#20523f;color:white}
+.harada-board .zoom-hit:hover{background:#13291e12}
+.harada-board .tile svg{width:15px;height:15px}
+.grid-note{font-size:13px;gap:6px}
+.harada-home .cloud{gap:3px}.sample-flag{padding-left:6px;font-size:12px}.sample-flag button{padding:9px 5px}
+.detail-grid .tile{font-size:14px}.detail-grid .tile.empty{font-size:22px}
+}
+.area-review{width:100%;text-align:left;margin-top:8px;padding:6px 0;gap:10px}
+.area-review .icon{flex-shrink:0}
+.area-review .grow,.back-grid span,.grid .card button,.grid .card h2{overflow-wrap:anywhere}
+.area-review small{font-weight:400}
+.back-grid{color:#38624f;margin:0 0 10px;padding:6px 0;text-align:left}
+.back-grid svg{flex-shrink:0}
+.harada-home .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.harada-home .grid .line button:first-child{min-width:0}
+.harada-home .grid .line button svg{flex-shrink:0}
+.harada-home .grid .line button:last-child{padding:6px}
+.harada-home .grid .card{padding:14px;min-width:0}
+.compact-map{max-width:510px;margin:0 auto}
+.compact-map .tile{height:auto;aspect-ratio:1;font-size:clamp(13px,3.7vw,17px)}
+@media(max-width:890px){
+.harada-home .cloud .account-tools{flex-wrap:wrap;gap:3px}
+.harada-home .cloud #sync{padding:4px}
+}
+@media(min-width:740px) and (max-width:1100px){
+.harada-home .grid .card{padding:10px}
+.harada-home .grid .line button:first-child{padding:6px}
+.harada-block .tile{font-size:12px}
+.harada-block .empty,.harada-block .blank{font-size:20px}
+}

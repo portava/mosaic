@@ -19,16 +19,19 @@ function reminderField(t){
  return `<div class="habit-time">
  <label><input type=checkbox name=notify ${time?'checked':''} onchange="toggleTimeField()"> Remind me if unfinished</label>
  <input type=time aria-label="Reminder time" name=reminder value="${time||'20:00'}" required ${time?'':'disabled hidden'}>
- <small>Only on scheduled days. ${account?'Enable notifications on this device in Settings.':'Sign in and enable notifications in Settings for delivery.'}</small></div>`
+ <input name="reminderLabel" aria-label="Optional lock screen label" maxlength="24" placeholder="Optional lock screen label" value="${esc(t.reminderLabel||'')}" ${time?'':'disabled hidden'}>
+ <small>Leave the label empty to keep habit names private. Only on scheduled days. ${account?'Enable notifications on this device in Settings.':'Sign in and enable notifications in Settings for delivery.'}</small></div>`
 }
 function toggleTimeField(){
- const input=dlg.querySelector('[name=reminder]')
+ for(const input of dlg.querySelectorAll('[name=reminder],[name=reminderLabel]'))
  input.hidden=input.disabled=!dlg.querySelector('[name=notify]').checked
 }
 function storeTime(t,options){
  if(t.type==='Habit'&&options.notify&&reminderPattern.test(options.reminder)){
   t.reminder=options.reminder
- }else delete t.reminder
+  if(options.reminderLabel?.trim())t.reminderLabel=options.reminderLabel.trim()
+  else delete t.reminderLabel
+ }else {delete t.reminder;delete t.reminderLabel}
 }
 function editTime(gi,ti){
  const t=db.goals[gi].tasks[ti]
@@ -36,11 +39,14 @@ function editTime(gi,ti){
  if(!reminderTime(t)){dlg.querySelector('[name=notify]').checked=true;toggleTimeField()}
 }
 function habitTimes(){
+ const numbered={}
  const groups=db.goals.map((goal,i)=>{
   const items=goal.tasks.map((t,j)=>{
    if(t.type!=='Habit')return ''
    const time=reminderTime(t)
-   return '<div class="line habit-row"><span class=grow>'+esc(t.name)+'</span>'+btn(time?timeLabel(time):'Set time','editTime('+i+','+j+')',time?'chosen':'ghost')+'</div>'
+   if(time)numbered[time]=(numbered[time]||0)+1
+   const label=time?'<br><small>'+esc(t.reminderLabel||'Habit '+numbered[time])+'</small>':''
+   return '<div class="line habit-row"><span class=grow>'+esc(t.name)+label+'</span>'+btn(time?timeLabel(time):'Set time','editTime('+i+','+j+')',time?'chosen':'ghost')+'</div>'
   }).join('')
   return items?'<h3>'+esc(goal.name)+'</h3>'+items:''
  }).join('')
@@ -49,7 +55,7 @@ function habitTimes(){
 function reminderPanel(){
  if(account&&!reminders.loaded&&!reminders.working)queueMicrotask(loadReminders)
  return `<section class=card id=reminders><h2>Habit reminders</h2>
- <p>Choose a time for each habit. You’ll get one alert for unfinished habits at the same time, only on scheduled days.</p>
+ <p>Choose a time for each habit. Only unfinished habits trigger an alert. On supported devices, expand the notification and choose Done or Snooze 10 min.</p>
  <div id=deviceControls>${reminderControls()}</div>
  <div class=habit-times>${habitTimes()}</div></section>`
 }
@@ -67,7 +73,7 @@ function reminderControls(){
  ${blocked?'<p>Allow notifications in your browser or device settings, then reopen Mosaic.</p>':''}
  <div class=actions>${blocked?'':active?(different?btn('Use '+esc(r.zone),'manageReminders("save")','primary'):'')+btn('Send test','manageReminders("test")','ghost'):btn('Enable reminders','manageReminders("save")','primary')}
  ${active?btn('Turn off','manageReminders("off")','danger'):''}</div>
- <p class=muted>Times sync across devices. The latest synced check-in determines whether a reminder is sent. Habit names stay off the lock screen.</p>`+deviceHelp
+ <p class=muted>Times sync across devices. The latest synced check-in determines whether a reminder is sent. Optional labels appear on the lock screen. Without a label, alerts use the time and habit number.</p>`+deviceHelp
 }
 function paintReminders(){
  const panel=$('#deviceControls')
@@ -193,6 +199,7 @@ async function openReminder(stamp){
  dlg.showModal()
 }
 navigator.serviceWorker?.addEventListener('message',event=>{
+ if(event.data?.action==='refresh-plan'&&loaded)sync()
  if(event.data?.action==='today')openReminder(event.data.stamp)
 })
 function openReminderFromLink(){

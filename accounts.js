@@ -4,10 +4,11 @@ const client=supabase.createClient('https://xhmrlfypjvkzeslmtlzv.supabase.co',
  {auth:{storageKey:'mosaic-session-v1',detectSessionInUrl:false}})
 const localPlan=()=>JSON.parse(localStorage.getItem('mosaicV1')||'null')
 let switching=false,loaded=false
-function accountBar(){
- return '<div class="cloud">'+(account?
+function accountBar(extra=''){
+ const tools=account?
  '<button role="status" id="sync" onclick="go(3)">'+esc(syncText)+'</button>'+btn('My account','go(3)','ghost'):
- '<span>On this device only</span>'+btn('Sign in','authDialog()','primary'))+'</div>'
+ '<span>On this device only</span>'+btn('Sign in','authDialog()','primary')
+ return '<div class="cloud">'+(extra?'<div class="account-tools">'+tools+'</div>'+extra:tools)+'</div>'
 }
 function notice(text){
  syncText=text
@@ -94,7 +95,7 @@ function bringPlan(confirmed=false){
  const local=localPlan()
  if(!local||!validData(local)||busy||conflict)return alert('Wait for sync or check your device plan.')
  if(!confirmed&&!confirm('Copy the device plan into this account? This replaces the current account plan on every device.'))return
- db=local;index=0;queueSave();go(0,0)
+ db=local;index=0;queueSave();openGrid(0)
 }
 function settings(){
  return `<div id=account><section class=card><h2>Account & sync</h2>

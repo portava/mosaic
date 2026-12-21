@@ -1,6 +1,10 @@
 # Mosaic
 [Open the planner](https://portava.github.io/mosaic/)
 
+Mosaic opens on your **9 × 9 Harada goal grid**. Choose **Start my own** to replace the sample with your goal. The goal sits at the center. The eight surrounding focus areas each lead to a matching block with room for eight actions. Tap a block on a phone to enlarge it. Choose **+** to add a habit, milestone or result. Choose an action to check in, change a reminder or edit its details. Actions beyond eight in any area appear under **Additional actions**.
+
+Switch to **3 × 3 map** for an overview. **Today** shows scheduled habits for this goal. **Progress** groups weekly check-ins by focus area and links back to each block.
+
 Use **Sign in → Create account** with a username (3–32 letters, digits or underscores) and a password of at least 10 characters. Usernames are case-insensitive. Save the password in a password manager. No email recovery is available. Change it while signed in under **My account**.
 
 Guest plans stay in this browser. Choose **Copy my plan** on first sign-in, or use **Settings → Copy device plan to account**. Copying or importing replaces the account plan. The earlier ChatGPT-hosted app uses separate storage. Export its JSON backup and import once under **Settings** to transfer it. Its reminders remain separate.
@@ -12,12 +16,16 @@ Sign in and open **Settings → Habit reminders → Enable reminders** on each d
 
 The scheduler uses each device’s saved time zone. After traveling, open Settings to adopt the new zone. On iPhone or iPad, add the site to the Home Screen using Safari and open the installed app. Each scheduled alert uses the latest synced quantity, start date and weekday rules. Reaching or exceeding the target suppresses the alert. Finish syncing offline changes before the reminder time. An alert already handed to a push provider cannot be recalled.
 
-One private alert groups unfinished habits that share a minute. Tap to log the remaining habits. The database checks every minute, with up to 40 devices per batch. Busy periods may delay delivery. Old slots beyond 30 minutes or the local calendar day are skipped.
+On devices that support notification buttons, expand the reminder and choose **Done** to record the daily target or **Snooze 10 min** for a later alert. These actions require a connection. Snoozed reminders check completion again before delivery and expire at local midnight. Habit names stay private by default. Set an optional lock screen label to identify a habit. Anyone with access to the notification buttons can act on that reminder.
+
+If buttons are unavailable, tap the notification to open the list of unfinished habits for that time. The database checks every minute, with up to 40 devices per batch. Busy periods may delay delivery. Old slots beyond 30 minutes or the local calendar day are skipped.
 
 ## Hosting
 GitHub Pages serves main at the repository root. Supabase Auth manages password login using internal, non-deliverable username aliases. The pinned browser SDK is @supabase/supabase-js 2.121.0. Only the public project URL and publishable key belong in the browser. The database schema in schema.sql limits each signed-in user to their own row. Never ship service credentials. Increment the offline cache version in sw.js when releasing new shell files.
 
 
-For a fresh deployment, apply schema.sql, deploy backend/mosaic-push.ts as the mosaic-push Supabase Edge Function with JWT verification enabled and replace the project host and publishable key placeholder in backend/reminders.sql before running it once. Next run backend/habit-reminders.sql to install the per-habit checks. For an existing daily-reminder installation, apply only the latter migration and deploy the updated sender before the new frontend. The first request generates the signing key on the server. Every batch requires a fresh, single-use database ticket. Only the public application key can be read by authenticated users. The private key and service credentials must stay server-side.
+For a fresh deployment, apply schema.sql, deploy backend/mosaic-push.ts as the mosaic-push Supabase Edge Function with JWT verification enabled and replace the project host and publishable key placeholder in backend/reminders.sql before running it once. Next run backend/habit-reminders.sql to install the per-habit checks. Then replace the project host and publishable key placeholders in backend/notification-actions.sql and run that migration. Existing installations need only the missing migrations in that order, followed by the updated sender and frontend. The first request generates the signing key on the server. Every batch requires a fresh, single-use database ticket. Only the public application key can be read by authenticated users. The private key and service credentials must stay server-side.
 
-Run `node --test tests/reminders.test.cjs` locally. Run tests/habit-reminders.sql in the Supabase SQL editor and expect all columns to be true.
+Run `node --test tests/*.cjs` locally. Run tests/habit-reminders.sql in the Supabase SQL editor and expect all columns to be true.
+
+For the notification tests, set a disposable QA account alias in tests/notification-actions.sql and run the full transaction in the SQL editor. It rolls back the fixture. The test expects at least 11 minutes remaining in the UTC day.
