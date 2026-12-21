@@ -9,7 +9,7 @@ Technique|Practice relaxed strides|Check my posture
 Consistency|Schedule my next run|Update my running log
 Motivation|Connect with a running buddy|Write one training win
 
-fitness healthy health wellness gym workout exercise strong strength weight pounds fat loss lose muscle bulk abs shape body lean fit
+fitness healthy health wellness gym workout exercise strong strength muscle bulk abs shape body lean fit
 Movement|Take a short walk|Choose an active break
 Strength|Practice a familiar exercise|Log a training set
 Meals|Plan my next meal|Prep a snack
@@ -99,7 +99,7 @@ Publishing|Schedule a post|Review a thumbnail
 Community|Reply to a comment|Ask my audience a question
 Analytics|Review one metric|Note what worked
 
-play guitar piano music sing violin drums instrument musician song vocals
+play piano music sing violin drums instrument musician song vocals
 Warm-up|Play a warm-up|Practice a simple phrase
 Rhythm|Practice with a metronome|Clap a rhythm
 Technique|Repeat a tricky passage|Slow down a difficult part
@@ -119,7 +119,7 @@ Teamwork|Check in with a teammate|Ask for coaching feedback
 Recovery|Record my energy|Plan a rest break
 Preparation|Pack my gear|Check my practice schedule
 
-mindfulness mental peace stress anxiety calm happy happiness meditate sleep wellbeing self care confident confidence
+mental peace stress anxiety calm happy happiness wellbeing self care
 Reflection|Write a journal entry|Name how I feel
 Rest|Make time for a quiet break|Start winding down
 Mindfulness|Pause for a quiet minute|Notice my surroundings
@@ -149,7 +149,7 @@ Paperwork|File a document|Sort today’s mail
 Floors|Sweep one room|Clear a walkway
 Routine|Do a five-minute reset|Choose tomorrow’s zone
 
-relationships family friends social parent marriage partner communication dating
+relationships family social parent marriage partner communication dating
 Listening|Ask an open question|Listen without interrupting
 Quality time|Share a meal|Plan a shared activity
 Appreciation|Give a genuine compliment|Send a thank-you message
@@ -219,6 +219,156 @@ Activities|Document an achievement|Update my activity list
 Funding|Research a scholarship|Review a funding deadline
 Interviews|Practice an answer|Prepare a question
 
+losing lose weight lighter fat loss pounds lbs kilograms slim slimming kg
+Meal planning|Plan tomorrow’s meals|Write a grocery list
+Cooking|Prepare a vegetable side|Pack lunch for tomorrow
+Everyday movement|Take a comfortable walk|Choose a movement break
+Eating routines|Eat a meal without screens|Pause to notice fullness
+Hydration|Refill my water bottle|Bring water to lunch
+Rest|Keep my bedtime routine|Set aside time to unwind
+Support|Invite a friend to walk|Share a small win
+Reflection|Log a habit I kept|Note what made meals easier
+
+waking wake early earlier morning mornings snoozing snooze alarm 5am 6am rise sunrise
+Wake time|Get up at my chosen time|Log when I got up
+Bedtime|Plan bedtime around enough sleep|Start winding down on time
+Alarm|Set tomorrow’s alarm|Put my alarm across the room
+Light|Open the curtains after waking|Step outside in the morning
+Evening prep|Lay out tomorrow’s clothes|Pack my bag tonight
+Phone boundaries|Charge my phone away from bed|Wait until breakfast to scroll
+First ritual|Make my morning drink|Write my first priority
+Energy check|Note how rested I feel|Review my sleep schedule
+
+sleep sleeping insomnia bedtime rested nighttime rest
+Bedtime rhythm|Start winding down on schedule|Check tomorrow’s wake time
+Bedroom|Tidy my bedside table|Set a comfortable room temperature
+Screens|Put devices away before bed|Turn on do not disturb
+Quiet time|Read a few pages|Listen to calming audio
+Tomorrow prep|Write tomorrow’s to-do list|Lay out my clothes
+Evening light|Dim the lights|Close the blinds
+Morning routine|Open the curtains|Note my wake time
+Sleep journal|Record my bedtime|Note how rested I feel
+
+phone screen scrolling social media detox digital distractions doomscrolling screentime
+Awareness|Check my screen time|Note a scrolling trigger
+Notifications|Mute a noisy app|Review notification permissions
+Mornings|Eat breakfast phone-free|Wait before checking messages
+Focus|Leave my phone outside my workspace|Use focus mode
+Social apps|Review my app limits|Move a distracting app
+Alternatives|Read instead of scrolling|Take a screen-free walk
+Connection|Put my phone away during dinner|Have a screen-free conversation
+Evenings|Charge devices outside the bedroom|Set a phone cutoff time
+
+water hydration hydrated drink drinking
+Morning|Fill a glass at breakfast|Set out my water bottle
+Out and about|Pack my bottle|Find a refill spot
+Desk setup|Set water beside my desk|Refill before a meeting
+Mealtimes|Serve water at lunch|Put water on the dinner table
+Movement|Pack water for my walk|Refill after an outing
+Variety|Add a fruit slice to water|Try a new unsweetened drink
+Bottle care|Wash my water bottle|Clean the bottle cap
+Reminders|Check my hydration reminder|Note when I forget my bottle
+
+steps walking walk 10000 10k daily stroll
+Morning walk|Take a morning stroll|Walk around the block
+Lunch break|Take a lunchtime walk|Invite a colleague outside
+Errands|Walk a local errand|Choose a walking route
+Movement breaks|Stand up between tasks|Take a short walking break
+Company|Plan a walk with a friend|Try a walking phone call
+Routes|Explore a nearby path|Map a new walking loop
+Preparation|Set out walking shoes|Check the forecast
+Tracking|Record my step count|Note my favorite route
+
+flexible flexibility stretching stretch mobility yoga
+Time|Reserve a practice window|Set a stretch reminder
+Setup|Roll out my mat|Clear a space to move
+Warm-up|Start with familiar gentle movement|Take an easy walk
+Practice|Repeat a comfortable routine|Follow a familiar yoga sequence
+Breathing|Pause for a quiet breath|Notice my breathing
+Desk breaks|Take a movement break|Change positions between tasks
+Comfort|Note what feels comfortable|Adjust my practice space
+Reflection|Record my practice time|Choose tomorrow’s routine
+
+confidence confident esteem shy shyness courage
+Self-talk|Reframe a harsh thought|Name one strength
+Courage|Try one unfamiliar task|Ask a question
+Speaking up|Share an idea|State a preference
+Preparation|Rehearse a conversation|Prepare an opening line
+Connection|Introduce myself|Start a conversation
+Boundaries|Practice a polite refusal|Protect a personal priority
+Feedback|Ask for constructive feedback|Accept a compliment
+Wins|Record a brave moment|Celebrate a small success
+
+public speaking presentation speeches speech presenting audience
+Topic|Choose a clear takeaway|Write a one-sentence summary
+Structure|Outline three points|Practice my opening
+Storytelling|Collect a short story|Rehearse an example
+Delivery|Practice a pause|Read a paragraph aloud
+Timing|Time a rehearsal|Trim a long section
+Visuals|Simplify one slide|Check text readability
+Questions|Answer a likely question|Prepare a backup example
+Feedback|Watch a rehearsal recording|Ask a listener for feedback
+
+journal journaling diary reflection gratitude
+Writing time|Open my journal after breakfast|Set aside five minutes
+Prompts|Answer a reflection prompt|Write about a recent choice
+Gratitude|Name something I appreciated|Write about a kind gesture
+Feelings|Name an emotion|Describe a meaningful moment
+Memories|Capture a detail from today|Add a photo or sketch
+Lessons|Record a lesson|Note a mistake to learn from
+Intentions|Write tomorrow’s priority|Choose one thing to try
+Review|Reread an entry|Highlight a recurring theme
+
+meditation meditate mindfulness mindful
+Practice time|Sit quietly for two minutes|Schedule a mindful pause
+Space|Prepare a quiet corner|Put my phone away
+Attention|Notice my breathing|Listen to nearby sounds
+Body awareness|Notice my posture|Relax my shoulders
+Mindful activity|Walk without headphones|Eat without multitasking
+Kindness|Practice a kind thought|Thank someone
+Guidance|Try a guided meditation|Read a mindfulness prompt
+Reflection|Record a practice session|Note what distracted me
+
+friendship friends socializing socialize friendship meet people
+Introductions|Say hello to someone new|Introduce myself in a group
+Shared interests|Look for a local event|Join a hobby discussion
+Conversation|Ask an open question|Share a personal interest
+Listening|Remember one detail|Ask a follow-up question
+Invitations|Suggest a coffee meetup|Invite someone for a walk
+Follow-up|Send a friendly message|Thank someone for their time
+Consistency|Check in with a friend|Schedule a catch-up
+Community|Contribute to a group|Offer a small favor
+
+plant gardening grow garden vegetables plants
+Planning|Check my planting calendar|Sketch a bed layout
+Soil|Check soil moisture|Inspect the soil surface
+Watering|Check which plants need water|Refill the watering can
+Light|Note sunlight hours|Check for new shade
+Maintenance|Remove a weed|Inspect leaves
+Growth|Photograph a plant|Measure a seedling
+Harvest|Check for ripe produce|Record a harvest
+Tools|Clean a garden tool|Organize seed packets
+
+chess rating elo checkmate
+Tactics|Solve a chess puzzle|Revisit a missed tactic
+Openings|Review one opening line|Practice a familiar setup
+Endgames|Practice a basic ending|Play a pawn ending
+Calculation|Compare two candidate moves|Calculate a short variation
+Strategy|Identify a weak square|Study a positional example
+Games|Play a focused game|Finish a correspondence move
+Analysis|Review a turning point|Annotate one game
+Learning|Study a master game|Record a chess lesson
+
+guitar ukulele chords
+Tuning|Tune my instrument|Check each string
+Chords|Practice a chord change|Play a chord progression
+Rhythm|Strum with a metronome|Practice a rhythm pattern
+Fingerpicking|Repeat a picking pattern|Practice alternating strings
+Fretboard|Name notes on a string|Find a familiar scale
+Songs|Learn a song section|Play a favorite riff
+Ear training|Find a melody by ear|Match a recorded note
+Recording|Record a short take|Listen for clean transitions
+
 general
 Planning|Choose the next step|Set a small milestone
 Learning|Read one useful resource|Write down a lesson
@@ -273,6 +423,10 @@ async function cubeIdeas(name,signal){
 
 let draft
 const rhythms=[['0123456','Daily'],['12345','Weekdays'],['135','Mon, Wed, Fri'],['24','Tue, Thu'],['06','Weekends'],['0','Sunday']]
+function defaultRhythm(name,i){
+ if(/\b(wak(e|ing)|early|earlier|sleep|bedtime|snooz(e|ing))\b/i.test(name)&&i<3)return '0123456'
+ return ['135','24','0','06'][i%4]
+}
 function startCube(){
  draft={name:'',why:'',end:'',rows:[]}
  if(!dlg.open)dlg.showModal()
@@ -284,13 +438,26 @@ function startCube(){
  },{once:true})
  cubeStep(1)
 }
+const goalMenu={
+ 'Health & mornings':['Lose weight','Wake up early','Sleep better','Drink more water','Walk 10,000 steps','Improve flexibility','Build muscle','Run a 5K','Improve at sports'],
+ 'Everyday life':['Reduce screen time','Be more productive','Declutter my home','Learn to cook','Grow a garden','Travel to Japan'],
+ 'Personal growth':['Build confidence','Start journaling','Meditate','Reduce stress','Make friends','Improve family relationships','Practice public speaking'],
+ 'Learning & creativity':['Learn Japanese','Pass an exam','Apply for college admissions','Learn to code','Read more books','Write a novel','Learn piano','Play guitar','Learn chess','Learn drawing','Grow a YouTube channel'],
+ 'Work & money':['Find a new job','Start a business','Save money','Practice trading']
+}
+function goalPicker(){
+ const count=Object.values(goalMenu).flat().length
+ return '<div class=chips>'+['Lose weight','Wake up early','Run a 5K'].map(t=>btn(t,"suggestGoal(this.textContent)",'ghost')).join('')+'</div>'+
+  '<select aria-label="Browse goal ideas" onchange="if(this.value)suggestGoal(this.value);this.selectedIndex=0"><option value="">Browse all '+count+' goal ideas</option>'+
+  Object.entries(goalMenu).map(([category,goals])=>'<optgroup label="'+esc(category)+'">'+goals.map(t=>'<option>'+esc(t)+'</option>').join('')+'</optgroup>').join('')+'</select>'
+}
 function cubeStep(step){
  const d=draft
  d.step=step
  let body=''
  if(step===1){
   body=field('What do you want to achieve?','name',d.name,'text','required maxlength=160 placeholder="Run my first 5K"')+
-   '<div class=chips>'+['Run a 5K','Learn Japanese','Start a business'].map(t=>btn(t,"suggestGoal(this.textContent)",'ghost')).join('')+'</div>'+
+   goalPicker()+
    field('Why it matters (optional)','why',d.why,'text','maxlength=300')+field('Target date (optional)','end',d.end,'date','')+
    '<p class=muted>Suggestions run on this device. Mosaic uses your browser’s AI when ready, otherwise it matches your goal to offline ideas.</p>'
  }else{
@@ -339,7 +506,7 @@ async function advanceCube(event){
    d.name=name
    const controller=d.request=new AbortController()
    $('#cube-next').textContent='Finding ideas…'
-   event.target.querySelectorAll('button,input').forEach(b=>b.disabled=true)
+   event.target.querySelectorAll('button,input,select').forEach(b=>b.disabled=true)
    let timer
    const result=await Promise.race([cubeIdeas(name,controller.signal),new Promise(resolve=>{
     timer=setTimeout(()=>{resolve(localIdeas(name));controller.abort()},15000)
@@ -348,7 +515,7 @@ async function advanceCube(event){
    if(d!==draft||!dlg.open)return
    d.request=null
    d.source=result.source
-   d.rows=result.rows.map(([area,...ideas],i)=>({name:area,habits:ideas.map((text,j)=>({name:text,on:j===0,days:['135','24','0','06'][i%4]}))}))
+   d.rows=result.rows.map(([area,...ideas],i)=>({name:area,habits:ideas.map((text,j)=>({name:text,on:j===0,days:defaultRhythm(name,i)}))}))
   }
   cubeStep(2)
  }else if(d.step===2){

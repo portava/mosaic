@@ -33,3 +33,19 @@ test('draft creates a valid sparse plan, preserves schedule and excludes uncheck
  assert.ok(run("due(plan.tasks[0],'2026-12-21')"))
  assert.ok(!run("due(plan.tasks[0],'2026-12-22')"))
 })
+test('the 37 goal choices each reach a distinct, non-generic plan',()=>{
+ const run=setup()
+ run('const choices=Object.values(goalMenu).flat().map(name=>localIdeas(name))')
+ assert.equal(run('new Set(choices.map(x=>x.rows)).size'),37)
+ assert.ok(run('choices.every(x=>x.source==="Offline suggestions")'))
+})
+test('weight and morning phrases have dedicated plans and morning defaults',()=>{
+ const run=setup()
+ for(const phrase of ['losing weight','Lose 10 pounds','Weight loss','lose weight and get fit']){
+  assert.equal(run('localIdeas('+JSON.stringify(phrase)+').rows[0][0]'),'Meal planning')
+ }
+ for(const phrase of ['waking up early','Wake up at 5 am','Wake up earlier']){
+  assert.equal(run('localIdeas('+JSON.stringify(phrase)+').rows[0][0]'),'Wake time')
+  assert.equal(run('defaultRhythm('+JSON.stringify(phrase)+',0)'),'0123456')
+ }
+})
