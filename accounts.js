@@ -103,11 +103,15 @@ function settings(){
  ${btn('Change password','authDialog("change")','ghost')}${btn('Sign out','signOut()')}
  ${localStorage.mosaicV1&&!localPlan()?.demo?'<p>A separate plan is saved in this browser.</p>'+btn('Copy device plan to account','bringPlan()','ghost'):''}`:
  '<p>Sign in to sync your goals, check-ins and reflections across your devices. Each person gets a private plan.</p>'+btn('Sign in','authDialog()','primary')+btn('Create account','authDialog("create")','ghost')}
- </section><section class=card><h2>Backups</h2><p>Import an earlier Mosaic backup to replace the current plan. Signed-in changes sync across devices.</p>${btn('Export backup','backup()','ghost')}<label>Import backup<input type=file accept=".json" onchange="restore(this.files[0])"></label></section></div>`
+ </section>${reminderPanel()}<section class=card><h2>Backups</h2><p>Import an earlier Mosaic backup to replace the current plan. Signed-in changes sync across devices.</p>${btn('Export backup','backup()','ghost')}<label>Import backup<input type=file accept=".json" onchange="restore(this.files[0])"></label></section></div>`
 }
 async function signOut(){
  if(dirty||busy)return alert('Finish syncing your changes before signing out.')
+ if(reminders.working)return alert('Wait for your reminder settings to finish saving.')
  switching=true
+ try{await stopReminders()}catch{
+  if(!confirm('Unable to disconnect reminders. Sign out anyway? Reminders may continue on this device.')){switching=false;return}
+ }
  const {error}=await client.auth.signOut({scope:'local'})
  if(error){switching=false;alert('Reconnect before signing out.');return}
  localStorage.removeItem(queueKey)
