@@ -47,7 +47,7 @@ function gridHelp(){
  <p>This 9 × 9 grid turns one big goal into small actions. Here’s an example.</p>
  <div class=cube-example><div data-score="early"><small>Goal</small>Run a 5K</div>→<div data-score="mid"><small>Focus area</small>Training</div>→<div data-score="near"><small>Habit</small>Jog 10 min</div></div>
  <p><b>Start in the center.</b> Set your goal, then choose up to eight focus areas around it. Each area repeats in its own outer block.</p>
- <p><b>Tap a block</b> on your phone to enlarge it. Use + to add up to eight actions per area. Tap an action to log progress or set a habit reminder.</p>
+ <p><b>Tap a block</b> on your phone to enlarge it. Use + to add up to eight actions per area. Tap an action to log progress or set a habit reminder. A ◇ marks a saved idea. Tap it to edit or start tracking.</p>
  <p><b>Watch the colors change.</b> Each action contributes to its area. The center shows your average across scored areas.</p>
  <div class=score-key>${scoreKey()}</div>
  <details><summary>How is progress calculated?</summary>
@@ -65,13 +65,15 @@ function gridState(t,d=today()){
 function gridAction(j){
  const t=g.tasks[j],{v,done,scheduled}=gridState(t)
  day=today()
- const desc=t.type==='Habit'?(scheduled?'Scheduled today':'Not scheduled today'):t.type
+ const desc=t.pausedDays?'Idea · Not tracked':t.type==='Habit'?(scheduled?'Scheduled today':'Not scheduled today'):t.type
  dlg.innerHTML=`<div class=line><small class=cap>${esc(g.areas[t.area])}</small>${btn('✕','dlg.close()')}</div>
  <h2 style="overflow-wrap:anywhere">${esc(t.name)}</h2><p>${desc} · ${v} / ${t.target} ${esc(t.unit)}</p>${bar(ratio(v,t.target))}
  <div class="row wrap">${scheduled?btn(done?'Undo today':'Mark done','dlg.close();toggle('+j+')','primary'):''}
  ${scheduled||t.type!=='Habit'?btn('Log progress','dlg.close();log('+j+')','ghost'):''}
  ${btn('Edit action','dlg.close();task('+j+')','ghost')}</div>
- ${t.type==='Habit'?btn('Reminder · '+(reminderTime(t)?timeLabel(t.reminder):'Off'),'dlg.close();editTime('+index+','+j+')','grid-reminder'):''}`
+ ${t.type==='Habit'?btn(t.pausedDays?'Start tracking':reminderTime(t)?'Stop tracking & remove reminder':'Stop tracking','toggleTracking('+j+')',t.pausedDays?'primary grid-track':'ghost grid-track'):''}
+ ${t.pausedDays?'<p class=muted>Edit the name and schedule anytime. Start tracking to include this habit in your progress.</p>':''}
+ ${t.type==='Habit'&&!t.pausedDays?btn('Reminder · '+(reminderTime(t)?timeLabel(t.reminder):'Off'),'dlg.close();editTime('+index+','+j+')','grid-reminder'):''}`
  dlg.showModal()
 }
 function cell(text,call,css,hint,tint=''){
@@ -86,7 +88,7 @@ function gridScores(d=today()){
  const groups=g.areas.map(()=>[])
  const actions=g.tasks.map(t=>{
   const fraction=v=>Math.max(0,Math.min(1,v/t.target))
-  const score=t.type==='Habit'
+  const score=t.pausedDays?null:t.type==='Habit'
    ?average(dates.filter(day=>due(t,day)).map(day=>fraction(val(t,day))))
    :fraction(gridState(t,d).v)
   groups[t.area].push(score)
@@ -124,8 +126,8 @@ function blockHTML(b,detail=false,scores=gridScores()){
   const j=items[n]
   if(j<0)return cell('+',"task(-1,"+ai+",'Habit',"+n+")",'empty','Add action · '+title+' · '+(n+1))
   const t=g.tasks[j],state=gridState(t)
-  const mark=state.done?'✓':state.v>0?'◐':state.scheduled?'○':''
-  return cell('<span>'+esc(t.name)+'</span>'+(mark?'<i>'+mark+'</i>':''),'gridAction('+j+')','filled '+(state.done?'checked':''),t.name+' · '+state.v+' / '+t.target+' '+t.unit+' · '+scoreLabel(scores.actions[j]),scoreAttr(scores.actions[j]))
+  const mark=t.pausedDays?'◇':state.done?'✓':state.v>0?'◐':state.scheduled?'○':''
+  return cell('<span>'+esc(t.name)+'</span>'+(mark?'<i>'+mark+'</i>':''),'gridAction('+j+')','filled '+(t.pausedDays?'idea':state.done?'checked':''),t.name+(t.pausedDays?' · Idea':'')+' · '+state.v+' / '+t.target+' '+t.unit+' · '+scoreLabel(scores.actions[j]),scoreAttr(scores.actions[j]))
  }).join('')
  const tiles=!detail&&innerWidth<740?rows.replaceAll('<button class="tile ', '<button inert class="tile '):rows
  const expand=core||ai>=0?'zoomGrid('+b+')':'addAreaAt('+pos+')'
@@ -147,14 +149,14 @@ function harada(){
  <div class=row><small>${g.areas.length}/8 areas · ${count}/64 actions</small>${btn('How it works','gridHelp()','how')}</div></div>
  <div class=score-key><strong>Goal progress · ${scoreLabel(scores.goal)}</strong>${scoreKey()}</div>
  ${board}
- ${mapMode==='full'?'<div class="grid-note"><span>'+(innerWidth<740&&!zoom?'Tap a block to enlarge it.':'Select a cell to plan or check in.')+'</span><span>○ Due &nbsp; ◐ In progress &nbsp; ✓ Done</span></div>':''}
+ ${mapMode==='full'?'<div class="grid-note"><span>'+(innerWidth<740&&!zoom?'Tap a block to enlarge it.':'Select a cell to plan or check in.')+'</span><span>◇ Idea &nbsp; ○ Due &nbsp; ◐ In progress &nbsp; ✓ Done</span></div>':''}
  ${extra.length&&mapMode==='full'?'<section class=card><h2>Additional actions</h2>'+extra.map(j=>btn(esc(g.tasks[j].name),'gridAction('+j+')','ghost')).join('')+'</section>':''}`
 }
 
 function focusWeek(week){
  const rows=areaLayout(g).map((a,n)=>{
   if(a===-1)return ''
-  const tasks=g.tasks.filter(t=>t.area===a)
+  const tasks=g.tasks.filter(t=>t.area===a&&!t.pausedDays)
   let done=0,total=0
   for(const d of week)for(const t of tasks)if(due(t,d)){
    total++

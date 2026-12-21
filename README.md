@@ -1,7 +1,9 @@
 # Mosaic
 [Open the planner](https://portava.github.io/mosaic/)
 
-Mosaic opens on your **9 × 9 Harada goal grid**. Choose **Start my own** to replace the sample with your goal. The welcome guide also offers **Build my cube**. Enter a goal and choose **Suggest with AI** to review eight focus areas, two habit ideas per area and optional schedules. Nothing is added until you choose **Create cube**. You can start another cube from **New goal**, reopen the guide under **How it works**, or choose **Set up manually**.
+Mosaic opens on your **9 × 9 Harada goal grid**. Choose **Start my own** to replace the sample with your goal. The welcome guide also offers **Build my cube**. Enter a goal and choose **Suggest with AI** to review eight focus areas, eight habit ideas per area and optional schedules. Nothing is added until you choose **Create cube**. You can start another cube from **New goal**, reopen the guide under **How it works**, or choose **Set up manually**.
+
+With all eight areas filled, the grid keeps all 64 habits. One per area starts checked. **Track all** or **Clear all** changes the whole selection, and each area has its own controls. An unchecked habit stays in its cell as a ◇ idea. Open the cell to edit it or start tracking. Stopping tracking removes its reminder and leaves previous logs in the plan.
 
 Suggestions run locally. When a browser language model is already available, Mosaic asks it to propose the areas and habits. Otherwise a local text classifier matches your goal to curated examples, with a general starter plan for unfamiliar topics. The review screen identifies the source. Signed-in plans sync as usual after saving.
 

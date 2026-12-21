@@ -42,7 +42,7 @@ function habitTimes(){
  const numbered={}
  const groups=db.goals.map((goal,i)=>{
   const items=goal.tasks.map((t,j)=>{
-   if(t.type!=='Habit')return ''
+   if(t.type!=='Habit'||t.pausedDays)return ''
    const time=reminderTime(t)
    if(time)numbered[time]=(numbered[time]||0)+1
    const label=time?'<br><small>'+esc(t.reminderLabel||'Habit '+numbered[time])+'</small>':''

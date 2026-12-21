@@ -137,3 +137,10 @@ dialog:has(.builder){width:540px;max-height:90dvh;padding:0}
 .draft-habit:has(input:checked) select{color:#20523f;font-weight:650}
 .cube-guide .skip-guide{width:100%;font-size:14px}
 @media(max-width:480px){.builder{padding:12px 14px 0}.builder footer button{font-size:13px;padding:10px 7px}}
+.draft-area summary{cursor:pointer;font-weight:650;line-height:1.7}
+.draft-area summary small{float:right;font-variant-numeric:tabular-nums}
+.pick-all button{font-size:14px;padding:8px;color:#21543c;text-decoration:underline}
+.draft-habit:has(input:not(:checked)[type=checkbox]) select{display:none}
+.harada-home .tile.idea{background:#fafbf8;color:#526859;border:1px dashed #acbcae}
+.harada-home .tile.idea i{font-size:12px}
+.grid-track{margin-top:12px}
