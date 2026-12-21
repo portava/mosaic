@@ -139,7 +139,7 @@ async function start(){
   loaded=true
   render()
   if(account){
-   if(cached&&(!dlg.open))sync()
+   if(cached&&!dlg.open)await sync()
    if(!cached&&!revision&&!dirty&&localStorage.mosaicV1&&!localPlan()?.demo){
     dlg.innerHTML='<h2>Bring your progress?</h2><p>Copy the plan saved in this browser to your new account. Your device copy stays separate.</p>'+btn('Copy my plan','dlg.close();bringPlan(true)','primary')+btn('Skip','dlg.close()')
     dlg.showModal()
@@ -211,4 +211,4 @@ function authDialog(mode='login'){
   }finally{switching=false;submit.disabled=false}
  }
 }
-start()
+start().then(openReminderFromLink)

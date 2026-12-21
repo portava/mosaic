@@ -20,9 +20,17 @@
 #authError{color:#a03224;font-size:14px}
 #account b{overflow-wrap:anywhere}
 @media(max-width:680px){.cloud{margin-bottom:12px}.cloud .primary{padding:10px 14px}#account button{min-height:44px}}
-#reminders .time-slot{display:flex;align-items:center;gap:10px;margin:8px 0}
-#reminders input[type=time]{font-size:17px;width:165px;margin:0;min-height:46px;text-align:center}
-#reminders .time-slot button{margin:0}
+#deviceControls,.habit-time{background:#f2f5ef;border-radius:14px;padding:16px;margin:14px 0}
+#deviceControls .muted{margin-top:6px}
+#deviceControls .status:empty{display:none}
+.habit-time label{margin:0 0 8px}
+.habit-time input[type=time]{min-height:44px;margin-bottom:8px}
+.habit-time small{display:block}
+.habit-times h3{margin:24px 0 6px;color:#41604c;overflow-wrap:anywhere}
+.habit-row{padding:10px 0;border-bottom:1px solid #e7eae3}
+.habit-row:last-child{border-bottom:none}
+.habit-row button{min-width:110px;min-height:44px}
+.chosen{color:#22553f;background:#e0eddf;font-variant-numeric:tabular-nums}
 #reminders button:disabled{opacity:.55;cursor:wait}
 #reminders .status{color:#28573e;font-size:14px}
 #reminders .fail{color:#983c27}
