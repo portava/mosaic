@@ -85,3 +85,35 @@ body:has(.harada-home) main{padding:12px 4vw 42px}
 .harada-block .tile{font-size:12px}
 .harada-block .empty,.harada-block .blank{font-size:20px}
 }
+[data-score="none"]{--tone:#e9ece6}
+[data-score="start"]{--tone:#f5dfd4}
+[data-score="early"]{--tone:#f7d78d}
+[data-score="mid"]{--tone:#c1dfa3}
+[data-score="near"]{--tone:#75c39b}
+[data-score="complete"]{--tone:#196047;--score-ink:#fff}
+.harada-home [data-score],dialog [data-score]{background:var(--tone);color:var(--score-ink,#20392f)}
+.harada-home .tile[data-score] i,.harada-home .grid [data-score] :is(button,small,p){color:inherit}
+.harada-home .tile[data-score] i{flex-shrink:0}
+.harada-home .tile b{font-size:1.06em;line-height:1}
+.harada-home .target,.harada-home .center{box-shadow:inset 0 0 0 2px #184a37}
+.harada-home .area-tile{box-shadow:inset 0 0 0 1px #19372950}
+.harada-home .zoom-hit span[data-score]{background:var(--tone);color:var(--score-ink,#20392f);border:1px solid #20392f40;padding:3px 5px;line-height:1.08}
+.zoom-hit b{display:block;margin-top:2px}
+.harada-home .core .zoom-hit span[data-score]{border:2px solid #184a37}
+.score-key,.score-key div,.score-key span{display:flex;align-items:center;gap:6px}
+.score-key{justify-content:space-between;flex-wrap:wrap;font-size:13px;color:#44594c;margin:0 0 12px}
+.score-key div{gap:12px;flex-wrap:wrap}
+.score-key i{width:13px;height:13px;border-radius:4px}
+@media(max-width:739px){
+.harada-board .tile b{display:none}
+.score-key div{gap:8px;font-size:12px}
+.score-key span{gap:3px}
+.score-key i{width:10px;height:10px}
+.harada-board .filled:not(:has(i))::after{display:none}
+}
+.cube-guide p{line-height:1.45;margin:12px 0;font-size:15px}
+.cube-example{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:16px 0;color:#435d50}
+.cube-example div{border-radius:9px;flex:1;text-align:center;align-content:center;min-height:70px;font-size:14px;font-weight:650}
+.cube-example small{display:block;color:inherit;font-weight:400;margin-bottom:3px}
+.cube-guide .primary{width:100%;margin-top:12px}
+.cube-guide summary{cursor:pointer;font-size:14px;color:#245e44}

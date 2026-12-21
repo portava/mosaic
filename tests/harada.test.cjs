@@ -44,3 +44,28 @@ test('a habit resets daily and results carry over',()=>{
  assert.equal(run('gridState(g.tasks[0],add(today(),1)).done'),false)
  assert.equal(run('gridState(g.tasks[7],add(today(),1)).v'),24)
 })
+test('goal weights areas equally, skips empty areas and caps excess quantities',()=>{
+ const run=grid()
+ run(`const result={...g.tasks[7],target:10,logs:{[today()]:20}}
+ g.tasks=[{...result,area:0},{...result,area:0},{...result,area:1,logs:{}}]`)
+ assert.equal(run('gridScores().goal'),.5)
+ assert.equal(run('gridScores().areas[2]'),null)
+ assert.match(run('harada()'),/Goal progress · 50%/)
+ run('g.tasks[2].logs[today()]=10')
+ assert.match(run('harada()'),/Goal progress · 100%/)
+ assert.match(run('mapView()'),/data-score="complete"/)
+})
+test('habits include partial credit for scheduled days in the last week only',()=>{
+ const run=grid()
+ run(`const habit={...g.tasks[0],start:'2026-01-01',schedule:{'2026-01-01':'12'},target:10,logs:{'2026-12-14':10,'2026-12-15':5,'2026-12-21':10}}
+ g.tasks=[habit]`)
+ assert.equal(run('gridScores("2026-12-21").goal'),.75)
+ run('habit.start="2026-12-22"')
+ assert.equal(run('gridScores("2026-12-21").goal'),null)
+})
+test('only a full target earns the completion color',()=>{
+ const run=grid()
+ assert.equal(run('scoreLabel(.9999)'),'99%')
+ assert.match(run('scoreAttr(.9999)'),/near/)
+ assert.match(run('scoreAttr(1)'),/complete/)
+})

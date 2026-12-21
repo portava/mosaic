@@ -212,4 +212,4 @@ function authDialog(mode='login'){
   }finally{switching=false;submit.disabled=false}
  }
 }
-start().then(openReminderFromLink)
+start().then(()=>location.hash.startsWith("#check-in=")?openReminderFromLink():welcomeGrid())
