@@ -1,5 +1,5 @@
-const cacheName='mosaic-planner-shell-1'
-self.addEventListener('install',event=>event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./favicon.svg'])).then(()=>self.skipWaiting())))
+const cacheName='mosaic-planner-shell-2'
+self.addEventListener('install',event=>event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(['./','./index.html','./planner.js','./accounts.js','./supabase-2.121.0.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./favicon.svg'])).then(()=>self.skipWaiting())))
 self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()))
 self.addEventListener('fetch',event=>{
  const r=event.request
