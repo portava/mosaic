@@ -117,3 +117,23 @@ body:has(.harada-home) main{padding:12px 4vw 42px}
 .cube-example small{display:block;color:inherit;font-weight:400;margin-bottom:3px}
 .cube-guide .primary{width:100%;margin-top:12px}
 .cube-guide summary{cursor:pointer;font-size:14px;color:#245e44}
+dialog:has(.builder){width:540px;max-height:90dvh;padding:0}
+.builder{padding:16px 24px 0}
+.builder h2{margin:4px 0 12px}
+.builder .cap{color:#34654f}
+.builder .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.builder .chips button{font-size:12px;padding:6px 8px}
+.builder .draft-title{overflow-wrap:anywhere;font-weight:650}
+.builder footer{position:sticky;bottom:0;background:white;border-top:1px solid #dce5db;padding:12px 0;margin-top:16px}
+.builder footer button{font-size:14px;padding:11px}
+.builder [role=alert]{color:#913b2b;font-size:14px}
+.draft-areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.builder .draft-areas label{margin:0}
+.draft-area{background:#f3f6ef;border-radius:14px;padding:12px;margin:10px 0;overflow-wrap:anywhere}
+.draft-habit{display:grid;grid-template-columns:22px 1fr;align-items:center;gap:5px;margin:8px 0}
+.draft-habit select{grid-column:2;width:fit-content;font-size:13px;background:transparent;padding:4px;margin:0}
+.draft-habit input{margin:0;min-width:0}
+.draft-habit input[type=checkbox]{width:18px;height:18px}
+.draft-habit:has(input:checked) select{color:#20523f;font-weight:650}
+.cube-guide .skip-guide{width:100%;font-size:14px}
+@media(max-width:480px){.builder{padding:12px 14px 0}.builder footer button{font-size:13px;padding:10px 7px}}

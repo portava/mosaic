@@ -38,7 +38,7 @@ function selectMap(mode){mapMode=mode;zoomBlock=-1;render()}
 function zoomGrid(b){mapMode='full';zoomBlock=b;render()}
 function scoreKey(){return `<div>${[0,.01,.5,.8,1].map((v,i)=>'<span><i '+scoreAttr(v)+'></i>'+['0%','1–49','50–79','80–99','100%'][i]+'</span>').join('')}</div>`}
 function welcomeGrid(){
- if(!loaded||page!==1||dlg.open||localStorage.getItem('mosaic-grid-guide-v1'))return
+ if(!loaded||page!==1||dlg.open||localStorage.getItem('mosaic-grid-guide-v2'))return
  gridHelp()
 }
 function gridHelp(){
@@ -53,9 +53,9 @@ function gridHelp(){
  <details><summary>How is progress calculated?</summary>
  <p>Habits average your scheduled days over the last seven days, including today. A check mark means you met today’s target. Results and milestones use the latest entry.</p>
  <p>Each action counts equally in its area, up to 100% of its target. Empty cells and habits with no scheduled days are left out. A dash means there’s nothing to score yet.</p></details>
- ${btn('Open my grid','dlg.close()','primary')}</div>`
+ ${btn('Build my cube','startCube()','primary')+btn('Go to my grid','dlg.close()','skip-guide')}</div>`
  dlg.showModal()
- dlg.addEventListener('close',()=>localStorage.setItem('mosaic-grid-guide-v1','seen'),{once:true})
+ dlg.addEventListener('close',()=>localStorage.setItem('mosaic-grid-guide-v2','seen'),{once:true})
 }
 function gridState(t,d=today()){
  const key=t.type==='Habit'?d:Object.keys(t.logs).filter(k=>k<=d).sort().pop()
