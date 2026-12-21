@@ -147,6 +147,7 @@ function harada(){
  ${btn('<span class="mini-ring" style="--percentage:'+pct+'%"></span><span>Today <b>'+n+' / '+total+'</b></span>'+icon(12),'day=today();go(0)','grid-today')}</div>
  <div class="line map-tools"><div class=map-tabs>${btn('9 × 9 grid','selectMap("full")',mapMode==='full'?'current':'')}${btn('3 × 3 map','selectMap("small")',mapMode==='small'?'current':'')}</div>
  <div class=row><small>${g.areas.length}/8 areas · ${count}/64 actions</small>${btn('How it works','gridHelp()','how')}</div></div>
+ ${count<64?'<div class="fill-line">'+btn(icon(10)+'Fill empty blocks','previewFill()','ghost')+'<small>'+(64-count)+' open '+(count===63?'cell':'cells')+'</small></div>':''}
  <div class=score-key><strong>Goal progress · ${scoreLabel(scores.goal)}</strong>${scoreKey()}</div>
  ${board}
  ${mapMode==='full'?'<div class="grid-note"><span>'+(innerWidth<740&&!zoom?'Tap a block to enlarge it.':'Select a cell to plan or check in.')+'</span><span>◇ Idea &nbsp; ○ Due &nbsp; ◐ In progress &nbsp; ✓ Done</span></div>':''}

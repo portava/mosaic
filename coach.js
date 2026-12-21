@@ -404,7 +404,7 @@ function localIdeas(name){
  return {rows:group.rows,source:group.examples==='general'?'General starter ideas':'Offline suggestions'}
 }
 
-async function cubeIdeas(name,signal){
+async function cubeIdeas(name,signal,existing){
  const fallback=localIdeas(name)
  const model=globalThis.LanguageModel
  if(!model)return fallback
@@ -413,7 +413,8 @@ async function cubeIdeas(name,signal){
   if(await model.availability()!=='available'||signal.aborted)return fallback
   session=await model.create({signal})
   const schema={type:'array',minItems:8,maxItems:8,items:{type:'array',minItems:9,maxItems:9,items:{type:'string'}}}
-  const text=await session.prompt('Plan a Harada grid for the following goal. Return eight distinct rows. Each row has nine strings: a short focus area and eight unique concrete repeatable habits under eight words each. Avoid medical or financial advice. Goal: '+JSON.stringify(name),{responseConstraint:schema,signal})
+  const context=existing?' Keep the existing focus area names exactly, and propose new habits different from the listed actions. '+JSON.stringify({areas:existing.areas,actions:existing.tasks.map(t=>t.name.slice(0,100)).slice(0,64)}):''
+  const text=await session.prompt('Plan a Harada grid for the following goal. Return eight distinct rows. Each row has nine strings: a short focus area and eight unique concrete repeatable habits under eight words each. Avoid medical or financial advice. Goal: '+JSON.stringify(name)+context,{responseConstraint:schema,signal})
   const rows=JSON.parse(text)
   if(Array.isArray(rows)&&rows.length===8&&rows.every(r=>Array.isArray(r)&&r.length===9&&r.every(t=>typeof t==='string'&&t.trim()&&t.length<=90))&&new Set(rows.map(r=>r[0].trim().toLowerCase())).size===8&&new Set(rows.flatMap(r=>r.slice(1).map(h=>h.trim().toLowerCase()))).size===64)
    return {rows,source:'On-device language model'}
@@ -570,4 +571,131 @@ function buildCube(d,start){
   }
  }
  return plan
+}
+
+// Only proposed additions live in this preview. Existing tasks keep their indices.
+const ideaKey=text=>text.normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ')
+function fillProposals(plan,rows){
+ const occupied=new Set(plan.areas.map(ideaKey))
+ const used=new Set(plan.tasks.map(t=>ideaKey(t.name)))
+ const local=localIdeas(plan.name).rows
+ const options=[...rows,...local,...cubeExamples.at(-1).rows]
+ const groups=[]
+ areaLayout(plan).forEach((area,slot)=>{
+  const cells=area<0?Array(8).fill(-1):actionLayout(plan,area).slots
+  if(!cells.includes(-1))return
+  const name=area<0?options.find(r=>!occupied.has(ideaKey(r[0])))[0].trim():plan.areas[area]
+  occupied.add(ideaKey(name))
+  const match=r=>ideaKey(r[0])===ideaKey(name)
+  const exact=options.filter(match)
+  const library=cubeExamples.flatMap(group=>group.rows.filter(match))
+  const related=localIdeas(name)
+  const pool=[...exact,...library].flatMap(row=>row.slice(1))
+  if(!pool.length&&related.source!=='General starter ideas')pool.push(...related.rows.map(row=>row[1]))
+  const topic=name.trim().slice(0,48)
+  for(const verb of ['Choose a priority for','Block time for','Review progress on','Write a next step for','Remove a barrier to','Ask for feedback on','Record a win for','Find a resource for','Set a small target for','Reflect on','Plan tomorrow’s work on','Note one lesson about']){
+   pool.push(verb+' '+topic)
+  }
+  const habits=[]
+  for(const [cell,index] of cells.entries()){
+   if(index!==-1)continue
+   const suggestion=pool.find(text=>!used.has(ideaKey(text)))
+   if(!suggestion)continue
+   used.add(ideaKey(suggestion))
+   habits.push({cell,name:suggestion.trim(),include:true})
+  }
+  if(habits.length)groups.push({slot,area,name,habits})
+ })
+ return groups
+}
+function appendIdeas(plan,groups,start){
+ const next={...plan,areas:[...plan.areas],tasks:[...plan.tasks]}
+ const layout=areaLayout(plan)
+ const seen=new Set(plan.tasks.map(t=>ideaKey(t.name)))
+ for(const row of groups){
+  const selected=row.habits.filter(h=>h.include)
+  if(!selected.length)continue
+  if(layout[row.slot]!==row.area)throw Error('The grid changed. Reopen the preview.')
+  let area=row.area
+  if(area<0){
+   if(!row.name.trim()||next.areas.some(name=>ideaKey(name)===ideaKey(row.name)))throw Error('Give each new area a different name.')
+   if(next.areas.length===plan.areas.length)next.areaSlots=plan.areas.map((_,i)=>layout.indexOf(i))
+   area=next.areas.push(row.name.trim())-1
+   next.areaSlots.push(row.slot)
+   layout[row.slot]=area
+  }
+  for(const h of selected){
+   const key=ideaKey(h.name)
+   if(!key||seen.has(key))throw Error('Check for empty or repeated habit names. Rename or uncheck them.')
+   if(actionLayout(next,area).slots[h.cell]!==-1)throw Error('This cell is already filled. Reopen the preview.')
+   seen.add(key)
+   next.tasks.push({id:uid(),area,cell:h.cell,type:'Habit',name:h.name.trim(),start,target:1,unit:'',schedule:{[start]:''},pausedDays:defaultRhythm(plan.name,row.slot),logs:{}})
+  }
+ }
+ return next
+}
+async function previewFill(){
+ const plan=g,position=index,snapshot=JSON.stringify(plan)
+ const controller=new AbortController()
+ dlg.innerHTML='<h2>Finding ideas for open cells…</h2><p>Your cube stays unchanged until you confirm.</p>'+btn('Cancel','dlg.close()','ghost')
+ dlg.showModal()
+ dlg.addEventListener('close',()=>controller.abort(),{once:true})
+ let timer
+ const result=await Promise.race([
+  cubeIdeas(plan.name,controller.signal,plan),
+  new Promise(resolve=>{timer=setTimeout(()=>resolve(localIdeas(plan.name)),35000)})
+ ])
+ clearTimeout(timer)
+ if(!dlg.open||controller.signal.aborted)return
+ controller.abort()
+ const groups=fillProposals(plan,result.rows)
+ dlg.innerHTML='<div class=builder><div class=line><small class=cap>'+esc(result.source)+'</small>'+btn('✕','dlg.close()')+'</div><h2>Fill empty blocks</h2><p class=draft-title>'+esc(plan.name)+'</p>'+
+  '<p>Review the new ideas below. They stay untracked until you start them. Your habits, reminders and progress stay unchanged.</p>'+
+  '<div class="line pick-all"><button id=fill-all>Select all</button><button id=fill-none>Clear all</button></div>'+
+  groups.map((row,i)=>'<details class=draft-area '+(i?'':'open')+'><summary>'+esc(row.name)+(row.area<0?' · New area':'')+' <small id="added-'+i+'"></small></summary>'+
+   (row.area<0?'<label>New area name<input data-area="'+i+'" maxlength=90 value="'+esc(row.name)+'"></label>':'')+
+   row.habits.map((h,j)=>'<div class=draft-habit><input type=checkbox checked aria-label="Include '+esc(row.name)+' idea '+(j+1)+'" data-row="'+i+'" data-idea="'+j+'"><input type=text aria-label="'+esc(row.name)+' idea '+(j+1)+'" data-row="'+i+'" data-idea="'+j+'" maxlength=100 value="'+esc(h.name)+'"></div>').join('')+'</details>').join('')+
+  '<footer><div role=alert id=fill-error></div><div class=line>'+btn('Cancel','dlg.close()','ghost')+'<button class=primary id=apply-fill></button></div></footer></div>'
+ const panel=dlg.querySelector('.builder'),apply=$('#apply-fill')
+ function update(){
+  let total=0
+  groups.forEach((r,i)=>{
+   const count=r.habits.filter(h=>h.include).length
+   $('#added-'+i).textContent=count+' / '+r.habits.length
+   total+=count
+  })
+  apply.disabled=!total
+  apply.textContent='Add '+total+(total===1?' idea':' ideas')
+ }
+ panel.oninput=event=>{
+  const {type,checked,value,dataset:{area,row,idea}}=event.target
+  if(area!==undefined)groups[area].name=value
+  else if(type==='checkbox')groups[row].habits[idea].include=checked
+  else groups[row].habits[idea].name=value
+  update()
+ }
+ function select(value){
+  for(const box of panel.querySelectorAll('input[type=checkbox]')){
+   box.checked=value
+   groups[box.dataset.row].habits[box.dataset.idea].include=value
+  }
+  update()
+ }
+ $('#fill-all').onclick=()=>select(true)
+ $('#fill-none').onclick=()=>select(false)
+ apply.onclick=()=>{
+  if(conflict||db.goals[position]!==plan||index!==position||snapshot!==JSON.stringify(plan)){
+   $('#fill-error').textContent='Your plan changed. Close this preview, check sync in Settings and try again.'
+   return
+  }
+  let next
+  try{next=appendIdeas(plan,groups,today())}catch(e){$('#fill-error').textContent=e.message;return}
+  db.goals[position]=next
+  dlg.close()
+  zoomBlock=-1
+  mapMode='full'
+  save()
+ }
+ update()
+ dlg.scrollTop=0
 }

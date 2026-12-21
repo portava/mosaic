@@ -5,6 +5,8 @@ Mosaic opens on your **9 × 9 Harada goal grid**. Choose **Start my own** to rep
 
 With all eight areas filled, the grid keeps all 64 habits. One per area starts checked. **Track all** or **Clear all** changes the whole selection, and each area has its own controls. An unchecked habit stays in its cell as a ◇ idea. Open the cell to edit it or start tracking. Stopping tracking removes its reminder and leaves previous logs in the plan.
 
+On an existing goal, choose **Fill empty blocks** to preview ideas for open cells and any missing focus areas. Edit or uncheck proposals before selecting **Add ideas**. Additions start untracked. Existing actions, reminders, check-ins and notes stay intact. Open a ◇ cell and select **Start tracking** when ready.
+
 Suggestions run locally. When a browser language model is already available, Mosaic asks it to propose the areas and habits. Otherwise a local text classifier matches your goal to curated examples, with a general starter plan for unfamiliar topics. The review screen identifies the source. Signed-in plans sync as usual after saving.
 
 The goal sits at the center. The eight surrounding focus areas each lead to a matching block with room for eight actions. Tap a block on a phone to enlarge it. Choose **+** to add a habit, milestone or result. Choose an action to check in, change a reminder or edit its details. Actions beyond eight in any area appear under **Additional actions**.

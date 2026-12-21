@@ -75,3 +75,57 @@ test('64 ideas persist while just the selected habits contribute to daily and we
  assert.equal(run('g.tasks[1].logs[start]'),1)
  assert.equal(run('gridScores(start).actions[1]'),null)
 })
+test('filling sparse areas preserves every existing task, position, score and note',()=>{
+ const run=setup()
+ run(`const d=today()
+ g=sample().goals[0]
+ g.name='Wake up early'
+ g.areas=['Bedtime','Wake time']
+ g.areaSlots=[6,2]
+ g.tasks=[g.tasks[0],g.tasks[6],g.tasks[7],g.tasks[1]]
+ g.tasks[0].cell=7
+ g.tasks[0].reminder='08:15'
+ g.tasks[0].reminderLabel='Morning'
+ g.tasks[3].name='Get up at my chosen time'
+ g.notes[d]='Keep this'
+ const prior=JSON.stringify(g),scores=JSON.stringify([stats(d),gridScores().goal]),before=g
+ const cells=g.tasks.map((t,j)=>actionLayout(g,t.area).slots.indexOf(j))
+ const suggestions=fillProposals(g,localIdeas(g.name).rows)
+ const updated=appendIdeas(g,suggestions,d)`)
+ assert.ok(run('JSON.stringify(g)===prior'))
+ assert.ok(run('validData({goals:[updated]})'))
+ assert.equal(run('updated.tasks.length'),64)
+ assert.ok(run('JSON.stringify(updated.tasks.slice(0,before.tasks.length))===JSON.stringify(before.tasks)'))
+ assert.ok(run('JSON.stringify(updated.notes)===JSON.stringify(before.notes)'))
+ assert.ok(run('before.tasks.every((t,j)=>actionLayout(updated,t.area).slots[cells[j]]===j)'))
+ assert.ok(run('areaLayout(updated)[6]===0&&areaLayout(updated)[2]===1'))
+ assert.ok(run('updated.tasks.slice(before.tasks.length).every(t=>t.pausedDays&&!due(t,d)&&!t.reminder)'))
+ assert.ok(run('updated.tasks.filter(t=>t.name==="Get up at my chosen time").length===1'))
+ assert.ok(run('g=updated;JSON.stringify([stats(d),gridScores().goal])===scores'))
+ assert.equal(run('fillProposals(g,localIdeas(g.name).rows).length'),0)
+})
+test('unselected areas stay empty, edits persist and occupied cells cannot be overwritten',()=>{
+ const run=setup()
+ run(`const original=goal('Learn Japanese')
+ const groups=fillProposals(original,localIdeas(original.name).rows)
+ groups.forEach(r=>r.habits.forEach(h=>h.include=false))
+ const chosen=groups[5].habits[7]
+ chosen.include=true
+ chosen.name='Custom idea'
+ const partial=appendIdeas(original,groups,today())`)
+ assert.equal(run('partial.areas.length'),1)
+ assert.equal(run('areaLayout(partial)[5]'),0)
+ assert.equal(run('partial.tasks[0].name'),'Custom idea')
+ assert.equal(run('partial.tasks[0].cell'),7)
+ assert.throws(()=>run('appendIdeas(partial,groups,today())'),/changed/)
+ assert.equal(run('original.tasks.length'),0)
+ assert.throws(()=>run("groups[5].area=0;chosen.name='Another';appendIdeas(partial,groups,today())"),/already filled/)
+})
+test('legacy overflow stays in place while the seven remaining areas fill',()=>{
+ const run=setup()
+ run(`const legacy=sample().goals[0];legacy.areas=['Movement']
+ legacy.tasks=legacy.tasks.slice(0,10).map(t=>({...t,area:0}))
+ const filled=appendIdeas(legacy,fillProposals(legacy,localIdeas(legacy.name).rows),today())`)
+ assert.equal(run('actionLayout(filled,0).overflow.join()'),'8,9')
+ assert.equal(run('filled.tasks.length'),66)
+})

@@ -1,5 +1,5 @@
-const cacheName='mosaic-planner-shell-10'
-self.addEventListener('install',event=>event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(['./','./index.html','./planner.js?v=10','./harada.js?v=10','./harada.css?v=10','./coach.js?v=10','./accounts.js?v=10','./reminders.js?v=10','./supabase-2.121.0.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./favicon.svg'])).then(()=>self.skipWaiting())))
+const cacheName='mosaic-planner-shell-11'
+self.addEventListener('install',event=>event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(['./','./index.html','./planner.js?v=11','./harada.js?v=11','./harada.css?v=11','./coach.js?v=11','./accounts.js?v=11','./reminders.js?v=11','./supabase-2.121.0.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./favicon.svg'])).then(()=>self.skipWaiting())))
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
  const old=(await caches.keys()).filter(n=>n.startsWith('mosaic-planner-shell-')&&n!==cacheName)
  await Promise.all(old.map(n=>caches.delete(n)))
