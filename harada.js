@@ -143,7 +143,7 @@ function harada(){
  const zoom=zoomBlock>=0
  const focus=zoomBlock===4?'Goal & focus areas':g.areas[areas[petals.indexOf(zoomBlock)]]
  const scores=gridScores()
- const board=mapMode==='small'?mapView(scores):zoom?`<div class="line zoom-head">${btn(icon(11)+'Full grid','zoomGrid(-1)','ghost')}<h2>${esc(focus)}</h2></div><div class=detail-grid>${blockHTML(zoomBlock,true,scores)}</div>`:
+ const board=mapMode==='small'?mapView(scores):zoom?`<div class="line zoom-head">${btn(icon(11)+'Full grid','zoomGrid(-1)','ghost')}<h2>${esc(focus)}</h2></div><div class=detail-grid>${zoomBlock===4?'':btn('↻ Regenerate area','regenerateArea('+areas[petals.indexOf(zoomBlock)]+')','ghost regen-area')}${blockHTML(zoomBlock,true,scores)}</div>`:
  `<div class=harada-board aria-label="Harada 9 by 9 goal grid">${Array.from({length:9},(_,b)=>blockHTML(b,false,scores)).join('')}</div>`
  return `<div class=goal-heading><div class=grow><div class=cap>Harada goal grid</div><h1>${esc(g.name)}</h1>${g.why?'<p>'+esc(g.why)+'</p>':''}</div>
  ${btn('<span class="mini-ring" style="--percentage:'+pct+'%"></span><span>Today <b>'+n+' / '+total+'</b></span>'+icon(12),'day=today();go(0)','grid-today')}</div>

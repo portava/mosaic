@@ -157,3 +157,11 @@ dialog:has(.builder){width:540px;max-height:90dvh;padding:0}
 .draft-habit:has(.retry-one){grid-template-columns:22px minmax(0,1fr) 38px}
 .retry-one{grid-row:1;grid-column:3;background:#e0ebdf;color:#1f533f;font-size:22px;padding:6px;min-height:40px}
 .draft-habit:has(.retry-one) select{grid-column:2 / 4}
+.regen-area{margin:0 0 14px;color:#24543f;font-weight:600}
+.area-preview{overflow-wrap:anywhere}
+.area-preview [role=status]{font-size:14px;color:#466153}
+.area-preview .draft-area label{margin:12px 0}
+.area-preview .draft-area small{display:block}
+.area-preview footer .line{flex-wrap:wrap;gap:4px}
+.area-preview footer button:disabled{opacity:.5}
+@media(max-width:420px){.area-preview .builder footer button{font-size:12px;padding:11px 6px}}
