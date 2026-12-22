@@ -147,3 +147,13 @@ dialog:has(.builder){width:540px;max-height:90dvh;padding:0}
 .fill-line{display:flex;align-items:center;gap:10px;margin:0 0 12px}
 .fill-line button{background:#e2eddf;color:#214e39;font-size:14px;padding:8px 12px}
 #apply-fill:disabled{opacity:.5;cursor:default}
+.replacement{overflow-wrap:anywhere}
+.replacement [role=status]{display:block;color:#426251;margin:6px 0 14px}
+.replacement [role=alert]{color:#903925;margin:10px 0}
+.replacement .cap{overflow-wrap:anywhere}
+.replacement .row button{padding:11px;font-size:14px}
+.old-habits{margin-top:15px;overflow-wrap:anywhere}
+.old-habits summary{cursor:pointer;color:#255640}
+.draft-habit:has(.retry-one){grid-template-columns:22px minmax(0,1fr) 38px}
+.retry-one{grid-row:1;grid-column:3;background:#e0ebdf;color:#1f533f;font-size:22px;padding:6px;min-height:40px}
+.draft-habit:has(.retry-one) select{grid-column:2 / 4}

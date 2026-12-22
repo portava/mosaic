@@ -7,6 +7,8 @@ With all eight areas filled, the grid keeps all 64 habits. One per area starts c
 
 On an existing goal, choose **Fill empty blocks** to preview ideas for open cells and any missing focus areas. Edit or uncheck proposals before selecting **Add ideas**. Additions start untracked. Existing actions, reminders, check-ins and notes stay intact. Open a ◇ cell and select **Start tracking** when ready.
 
+Choose a habit or idea and tap **↻ Regenerate** to preview one alternative. Choose **Try another**, edit the suggestion, or cancel. **Use this habit** changes only that cell. A new activity keeps the schedule, reminder time and tracking state. It starts at 0 / 1 and removes any custom reminder label. Earlier logs remain under **Previous check-ins** and leave the active progress calculations. For a wording change, check **Keep my target, logs and reminder label**. In setup and empty-cell previews, the ↻ button changes only that draft idea.
+
 Suggestions run locally. When a browser language model is already available, Mosaic asks it to propose the areas and habits. Otherwise a local text classifier matches your goal to curated examples, with a general starter plan for unfamiliar topics. The review screen identifies the source. Signed-in plans sync as usual after saving.
 
 The goal sits at the center. The eight surrounding focus areas each lead to a matching block with room for eight actions. Tap a block on a phone to enlarge it. Choose **+** to add a habit, milestone or result. Choose an action to check in, change a reminder or edit its details. Actions beyond eight in any area appear under **Additional actions**.

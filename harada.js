@@ -70,7 +70,9 @@ function gridAction(j){
  <h2 style="overflow-wrap:anywhere">${esc(t.name)}</h2><p>${desc} · ${v} / ${t.target} ${esc(t.unit)}</p>${bar(ratio(v,t.target))}
  <div class="row wrap">${scheduled?btn(done?'Undo today':'Mark done','dlg.close();toggle('+j+')','primary'):''}
  ${scheduled||t.type!=='Habit'?btn('Log progress','dlg.close();log('+j+')','ghost'):''}
- ${btn('Edit action','dlg.close();task('+j+')','ghost')}</div>
+ ${btn('Edit action','dlg.close();task('+j+')','ghost')}
+ ${t.type==='Habit'?btn('↻ Regenerate','regenerateSaved('+j+')','ghost'):''}</div>
+ ${t.type==='Habit'?previousCheckins(t):''}
  ${t.type==='Habit'?btn(t.pausedDays?'Start tracking':reminderTime(t)?'Stop tracking & remove reminder':'Stop tracking','toggleTracking('+j+')',t.pausedDays?'primary grid-track':'ghost grid-track'):''}
  ${t.pausedDays?'<p class=muted>Edit the name and schedule anytime. Start tracking to include this habit in your progress.</p>':''}
  ${t.type==='Habit'&&!t.pausedDays?btn('Reminder · '+(reminderTime(t)?timeLabel(t.reminder):'Off'),'dlg.close();editTime('+index+','+j+')','grid-reminder'):''}`

@@ -497,7 +497,10 @@ function cubeStep(step){
  dlg.querySelectorAll('.chips button').forEach(b=>b.type='button')
  $('#cube-form').onsubmit=advanceCube
  dlg.scrollTop=0
- if(step===3)countHabits()
+ if(step===3){
+  countHabits()
+  wireRegenerate($('#cube-form'),d.name,d.rows)
+ }
 }
 function manualCube(){
  const fields=new FormData($('#cube-form'))
@@ -657,6 +660,7 @@ async function previewFill(){
    row.habits.map((h,j)=>'<div class=draft-habit><input type=checkbox checked aria-label="Include '+esc(row.name)+' idea '+(j+1)+'" data-row="'+i+'" data-idea="'+j+'"><input type=text aria-label="'+esc(row.name)+' idea '+(j+1)+'" data-row="'+i+'" data-idea="'+j+'" maxlength=100 value="'+esc(h.name)+'"></div>').join('')+'</details>').join('')+
   '<footer><div role=alert id=fill-error></div><div class=line>'+btn('Cancel','dlg.close()','ghost')+'<button class=primary id=apply-fill></button></div></footer></div>'
  const panel=dlg.querySelector('.builder'),apply=$('#apply-fill')
+ wireRegenerate(panel,plan.name,groups,plan.tasks.map(t=>t.name))
  function update(){
   let total=0
   groups.forEach((r,i)=>{
